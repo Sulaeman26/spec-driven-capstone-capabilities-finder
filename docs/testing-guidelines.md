@@ -6,6 +6,8 @@ Test by accessible roles/labels and observable outcomes rather than internal sta
 Start meaningful increments with failing tests. Exercise:
 
 - Required and whitespace-only fields; optional summary.
+- Optional industry fields, comma normalization, legacy profiles without industries,
+  and profile-card industry/fallback display.
 - First-use initialization, valid saved empty arrays, invalid schema/JSON, read failures.
 - Add/edit with actual localStorage, remount persistence, and failed saves retaining drafts.
 - Name/summary search, skill filtering, AND combination, and no results.

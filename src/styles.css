@@ -39,6 +39,9 @@ button:hover { background: #134d50; }
 .profile-card p { color: #466165; white-space: pre-wrap; overflow-wrap: anywhere; }
 .skills { display: flex; flex-wrap: wrap; list-style: none; gap: .4rem; padding: 0; }
 .skills li { background: #e9f2ee; color: #24534a; border-radius: 2rem; padding: .2rem .65rem; font-size: .8rem; }
+.industries { display: flex; flex-wrap: wrap; list-style: none; gap: .4rem; padding: 0; margin-bottom: 0; }
+.industries li { background: #edf0f7; color: #35445f; border-radius: 2rem; padding: .2rem .65rem; font-size: .8rem; }
+.industries-fallback { font-size: .85rem; margin-bottom: 0; }
 .empty { border: 1px dashed #718b8a; padding: 2rem 1rem; text-align: center; border-radius: .4rem; }
 [role="alert"], .field-error { color: #9c2424; }
 [role="alert"] { border-left: 3px solid #9c2424; padding-left: .75rem; }

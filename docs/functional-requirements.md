@@ -5,7 +5,7 @@ testable acceptance criteria.
 
 | Area | Acceptance |
 | --- | --- |
-| Profiles | First-use fictional samples; required trimmed name and skills; optional summary |
+| Profiles | First-use fictional samples; required trimmed name and skills; optional summary and industries |
 | Mutations | Add/edit valid profiles; preserve identity on edit; refresh retains saved changes |
 | Discovery | Case-insensitive name/summary search; one skill filter; AND combination |
 | Empty state | Clearly announce no matching profiles |

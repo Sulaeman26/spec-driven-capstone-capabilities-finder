@@ -130,6 +130,25 @@ test('adds a normalized profile without summary using the keyboard and persists 
   expect(screen.getByRole('textbox', { name: /^name/i })).toHaveValue('');
 });
 
+test('adds and displays normalized optional industries, with a fallback for no industries', async () => {
+  const user = userEvent.setup();
+  const view = openSaved();
+  await user.type(screen.getByRole('textbox', { name: /^name/i }), 'Taylor Industry');
+  await user.type(screen.getByRole('textbox', { name: /^skills/i }), 'Research');
+  await user.type(screen.getByRole('textbox', { name: /^industries/i }), ' Healthcare, healthcare, Public Sector, , ');
+  await user.click(screen.getByRole('button', { name: 'Save profile' }));
+
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+  expect(saved[3].industries).toEqual(['Healthcare', 'Public Sector']);
+  expect(screen.getByRole('list', { name: 'Taylor Industry industries' })).toHaveTextContent('Healthcare');
+  expect(screen.getByRole('list', { name: 'Taylor Industry industries' })).toHaveTextContent('Public Sector');
+
+  view.unmount();
+  render(<App />);
+  const rileyCard = screen.getByRole('heading', { name: 'Riley Demo' }).closest('article');
+  expect(within(rileyCard).getByText('No industries provided.')).toBeVisible();
+});
+
 test('failed add preserves draft and saved list without success; retry can save', async () => {
   const user = userEvent.setup();
   openSaved();
@@ -174,7 +193,7 @@ test('edits prefilled data without duplication and retains all changes across re
   await user.click(screen.getByRole('button', { name: 'Save changes' }));
   const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
   expect(saved).toEqual([
-    { id: 'one', name: 'Taylor Updated', skills: ['Facilitation'], summary: 'New fictional experience.' },
+    { id: 'one', name: 'Taylor Updated', skills: ['Facilitation'], industries: [], summary: 'New fictional experience.' },
     ...profiles.slice(1),
   ]);
   expect(screen.getByRole('button', { name: 'Edit Taylor Updated' })).toHaveFocus();
@@ -185,7 +204,27 @@ test('edits prefilled data without duplication and retains all changes across re
   expect(screen.getByText('New fictional experience.')).toBeVisible();
 });
 
-test('cancel discards unsaved edits and returns keyboard focus without writing', async () => {
+test('edits industries without changing profile identity or other fields', async () => {
+  const user = userEvent.setup();
+  openSaved();
+  await user.click(screen.getByRole('button', { name: 'Edit Taylor Example' }));
+  const industries = screen.getByRole('textbox', { name: /^industries/i });
+  expect(industries).toHaveValue('');
+  await user.type(industries, ' Healthcare, healthcare, Public Sector ');
+  await user.click(screen.getByRole('button', { name: 'Save changes' }));
+
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+  expect(saved[0]).toEqual({
+    id: 'one',
+    name: 'Taylor Example',
+    skills: ['React', 'Research'],
+    industries: ['Healthcare', 'Public Sector'],
+    summary: 'Led discovery workshops.',
+  });
+  expect(screen.getByRole('list', { name: 'Taylor Example industries' })).toHaveTextContent('Healthcare');
+});
+
+test('cancel discards unsaved industry edits and returns keyboard focus without writing', async () => {
   const user = userEvent.setup();
   openSaved();
   const before = localStorage.getItem(STORAGE_KEY);
@@ -193,6 +232,7 @@ test('cancel discards unsaved edits and returns keyboard focus without writing',
   edit.focus();
   await user.keyboard('{Enter}');
   await user.type(screen.getByRole('textbox', { name: /^name/i }), ' changed');
+  await user.type(screen.getByRole('textbox', { name: /^industries/i }), 'Healthcare');
   await user.click(screen.getByRole('button', { name: 'Cancel editing' }));
   expect(edit).toHaveFocus();
   expect(localStorage.getItem(STORAGE_KEY)).toBe(before);

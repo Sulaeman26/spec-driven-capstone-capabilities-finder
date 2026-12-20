@@ -28,6 +28,20 @@ test('accepts profiles without an optional summary', () => {
   expect(loadProfiles()).toEqual([withoutSummary]);
 });
 
+test('accepts legacy profiles without industries and does not rewrite them on load', () => {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify([profile]));
+  const write = jest.spyOn(Storage.prototype, 'setItem');
+  expect(loadProfiles()).toEqual([profile]);
+  expect(write).not.toHaveBeenCalled();
+  expect(localStorage.getItem(STORAGE_KEY)).toBe(JSON.stringify([profile]));
+});
+
+test('accepts optional normalized industry arrays', () => {
+  const withIndustries = { ...profile, industries: ['Healthcare', 'Public Sector'] };
+  saveProfiles([withIndustries]);
+  expect(loadProfiles()).toEqual([withIndustries]);
+});
+
 test.each([
   '{broken',
   'null',
@@ -38,6 +52,9 @@ test.each([
   JSON.stringify([{ ...profile, skills: [' '] }]),
   JSON.stringify([{ ...profile, skills: 'React' }]),
   JSON.stringify([{ ...profile, summary: 7 }]),
+  JSON.stringify([{ ...profile, industries: 'Healthcare' }]),
+  JSON.stringify([{ ...profile, industries: [' '] }]),
+  JSON.stringify([{ ...profile, industries: [7] }]),
   JSON.stringify([profile, profile]),
   '[null]',
 ])('rejects malformed saved data without overwriting: %s', (raw) => {

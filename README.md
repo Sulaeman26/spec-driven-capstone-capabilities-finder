@@ -29,8 +29,9 @@ npm run test:watch
 3. Keep React selected and search `customer`; both criteria must match.
 4. Search something nonexistent to see the no-results message, then clear controls.
 5. Submit the profile form empty: labeled validation errors appear.
-6. Add `Taylor Example` with `React, Facilitation`; summary is optional.
-7. Edit Taylor, add a fictional summary, and save. Refresh: changes remain.
+6. Add `Taylor Example` with `React, Facilitation`; summary and industries are optional.
+7. Edit Taylor, add a fictional summary and industries such as `Healthcare, Technology`,
+   and save. Refresh: all changes remain.
 8. Edit then cancel: saved data stays unchanged.
 
 Use Tab, Shift+Tab, Enter, and native select keys for the same journeys. Edit

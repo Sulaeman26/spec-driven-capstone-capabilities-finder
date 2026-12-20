@@ -15,6 +15,15 @@ export default function ProfileList({ profiles, onEdit }) {
             <ul className="skills" aria-label={`${profile.name}'s skills`}>
               {profile.skills.map((skill, index) => <li key={`${skill}-${index}`}>{skill}</li>)}
             </ul>
+            {profile.industries?.length ? (
+              <ul className="industries" aria-label={`${profile.name} industries`}>
+                {profile.industries.map((industry, index) => (
+                  <li key={`${industry}-${index}`}>{industry}</li>
+                ))}
+              </ul>
+            ) : (
+              <p className="industries-fallback">No industries provided.</p>
+            )}
             <button
               className="secondary edit-button"
               type="button"

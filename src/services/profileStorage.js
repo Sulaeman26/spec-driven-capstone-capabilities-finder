@@ -12,7 +12,10 @@ function validateProfiles(profiles) {
     Array.isArray(profile.skills) &&
     profile.skills.length > 0 &&
     profile.skills.every(nonblank) &&
-    (profile.summary === undefined || typeof profile.summary === 'string'),
+    (profile.summary === undefined || typeof profile.summary === 'string') &&
+    (profile.industries === undefined ||
+      (Array.isArray(profile.industries) &&
+        profile.industries.every(nonblank))),
   );
 
   if (!valid || new Set(profiles.map((profile) => profile.id)).size !== profiles.length) {

@@ -5,6 +5,7 @@ profile form. State prominently that all profiles are fictional.
 
 - Use semantic headings, a main landmark, visible labels, native buttons/selects.
 - Name and skills are required; describe comma-separated skills and optional summary.
+  Industries are optional, comma-separated, and displayed without changing search or skill filters.
 - Associate field errors with inputs; focus the first invalid field.
 - Announce successful saves/results with status and failures with alerts.
 - Provide visible keyboard focus; never communicate errors by color alone.
